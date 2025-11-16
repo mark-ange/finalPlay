@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.finaoop.controllers.HomeController"
+            stylesheets="@../styles/style.css"
+            style="-fx-background-color: linear-gradient(to bottom right, #f0fdf4, #ffffff);">
+
+    <!-- Left Sidebar -->
+    <left>
+        <VBox spacing="16" styleClass="sidebar" prefWidth="260">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Waste Disposal Assistant" styleClass="brand"/>
+            <Label fx:id="welcomeLabel" text="Welcome!" styleClass="muted"/>
+
+            <Button text="Dashboard" onAction="#goToDashboard" styleClass="sidebar-btn"/>
+            <Button text="Disposal Request" onAction="#goToDisposalRequest" styleClass="sidebar-btn"/>
+            <Button text="Reports" onAction="#openReports" styleClass="sidebar-btn"/>
+            <Button text="Profile" onAction="#goToProfile" styleClass="sidebar-btn"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Logout" onAction="#onLogout" styleClass="secondary-btn"/>
+        </VBox>
+    </left>
+
+    <!-- Center Content -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true">
+            <VBox spacing="24">
+                <padding>
+                    <Insets top="28" right="28" bottom="28" left="28"/>
+                </padding>
+
+                <!-- Dashboard Header -->
+                <VBox spacing="6">
+                    <Label text="Dashboard Overview" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+                    <Label text="Quick overview of disposal activities."
+                           style="-fx-text-fill: #555555; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <!-- Stats Cards -->
+                <HBox spacing="18">
+                    <VBox styleClass="stat-card">
+                        <Label text="TOTAL REPORTS" styleClass="card-header"/>
+                        <Label text="0" fx:id="numReports" styleClass="card-number"/>
+                    </VBox>
+                    <VBox styleClass="stat-card">
+                        <Label text="ACTIVE REQUESTS" styleClass="card-header"/>
+                        <Label text="0" fx:id="numActive" styleClass="card-number"/>
+                    </VBox>
+                    <VBox styleClass="stat-card">
+                        <Label text="COMPLETED TASKS" styleClass="card-header"/>
+                        <Label text="0" fx:id="numCompleted" styleClass="card-number"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Welcome Message -->
+                <Label text="Welcome to the Waste Disposal Assistant. Use the sidebar to submit requests and view reports."
+                       wrapText="true"
+                       style="-fx-text-fill: #555555; -fx-font-size: 13px;"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
